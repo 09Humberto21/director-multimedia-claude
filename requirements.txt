@@ -1,0 +1,8 @@
+# Probado con Python 3.12 en Windows 11 (nov-2026)
+faster-whisper==1.2.1
+ctranslate2==4.9.1
+av<16            # av 16+ rompe faster-whisper 1.2.1 ("metadata_errors")
+mediapipe==1.2.3
+opencv-python
+pillow
+numpy

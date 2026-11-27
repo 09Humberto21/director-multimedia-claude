@@ -1,0 +1,52 @@
+{
+ "crudo": "<carpeta de trabajo>\\Crudos\\VIDEO.mp4",
+ "bloques": [
+  [
+   "gancho",
+   59.27,
+   64.43
+  ],
+  [
+   "intro",
+   12.5,
+   15.18
+  ],
+  [
+   "cuerpo",
+   23.53,
+   58.37
+  ],
+  [
+   "cuerpo",
+   65.5,
+   92.59
+  ],
+  [
+   "cuerpo",
+   95.48,
+   176.94
+  ],
+  [
+   "cuerpo",
+   193.0,
+   233.5
+  ]
+ ],
+ "claves_cerrado": [
+  "miedo",
+  "fiel",
+  "febrero",
+  "mil",
+  "fe",
+  "fácil",
+  "misionero",
+  "dólares",
+  "solo"
+ ],
+ "zoom": {
+  "gancho": 1.7,
+  "clave": 1.75,
+  "a": 1.35,
+  "b": 1.58
+ }
+}

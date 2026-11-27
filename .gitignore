@@ -1,0 +1,9 @@
+node_modules/
+__pycache__/
+*.pyc
+# se descargan / generan en la instalación
+claude/skills/director-multimedia/plantilla_clip/remotion/public/fonts/*.ttf
+claude/skills/director-multimedia/plantilla_clip/modelos/*.tflite
+claude/skills/director-multimedia/config.json
+*.mp4
+*.wav

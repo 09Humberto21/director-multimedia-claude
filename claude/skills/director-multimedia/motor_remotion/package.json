@@ -1,0 +1,18 @@
+{
+  "name": "director-multimedia-motor-remotion",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dependencias de Remotion compartidas por todos los proyectos de /clip (cada proyecto las enlaza con una junction).",
+  "dependencies": {
+    "@remotion/bundler": "4.0.423",
+    "@remotion/renderer": "4.0.423",
+    "@remotion/cli": "4.0.423",
+    "remotion": "4.0.423",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "typescript": "^5.5.0"
+  }
+}

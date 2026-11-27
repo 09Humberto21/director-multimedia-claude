@@ -1,0 +1,717 @@
+{
+ "cara": {
+  "x": 540,
+  "y": 610
+ },
+ "anclas": [
+  [
+   58.3,
+   80.1,
+   0.53
+  ],
+  [
+   122.7,
+   145.8,
+   0.52
+  ],
+  [
+   156.7,
+   166.4,
+   0.5
+  ],
+  [
+   170.3,
+   999,
+   0.5
+  ]
+ ],
+ "filtros": [
+  {
+   "a": 31.9,
+   "b": 34.1,
+   "sat": 0.15,
+   "bri": 0.9
+  },
+  {
+   "a": 88.2,
+   "b": 93.9,
+   "sat": 0.55,
+   "bri": 0.84
+  }
+ ],
+ "correcciones": {
+  "adoración,": "oración,",
+  "adoración": "oración",
+  "Lopes,": "López,",
+  "Lopes": "López",
+  "Lopes.": "López."
+ },
+ "subtitulos": {
+  "estilo": "premium",
+  "acentos": [
+   {
+    "w": "preparado",
+    "c": "violeta"
+   },
+   {
+    "w": "decisiones",
+    "c": "violeta"
+   },
+   {
+    "w": "misionero",
+    "c": "violeta"
+   },
+   {
+    "w": "conmigo",
+    "c": "violeta"
+   },
+   {
+    "w": "Misión",
+    "c": "violeta"
+   },
+   {
+    "w": "predicar",
+    "c": "violeta"
+   },
+   {
+    "w": "amor",
+    "c": "violeta"
+   },
+   {
+    "w": "Palabra",
+    "c": "violeta"
+   },
+   {
+    "w": "confiando",
+    "c": "violeta"
+   },
+   {
+    "w": "bendecir",
+    "c": "violeta"
+   },
+   {
+    "w": "fe",
+    "c": "violeta"
+   },
+   {
+    "w": "agradecido",
+    "c": "violeta"
+   },
+   {
+    "w": "mil",
+    "c": "oro"
+   },
+   {
+    "w": "dólares",
+    "c": "oro"
+   },
+   {
+    "w": "meta",
+    "c": "oro"
+   },
+   {
+    "w": "sembrar",
+    "c": "oro"
+   },
+   {
+    "w": "cantidad",
+    "c": "oro"
+   }
+  ],
+  "serif": [
+   "miedo",
+   "solo",
+   "fiel",
+   "privilegio",
+   "fascina",
+   "fácil",
+   "temporada",
+   "juntamente",
+   "camino",
+   "corazón",
+   "listo",
+   "bendecido",
+   "gracias",
+   "gozoso",
+   "felicidad",
+   "oportunidad",
+   "agradecido"
+  ]
+ },
+ "elementos": [
+  {
+   "tipo": "titulo_papel",
+   "a": 0.05,
+   "b": 5.15,
+   "arriba": "a mis 19 años…",
+   "l1": "ME VOY DE",
+   "l2": "MISIONES",
+   "y": 150,
+   "sfx": [
+    {
+     "t": 0,
+     "tipo": "boom",
+     "vol": 0.55
+    }
+   ]
+  },
+  {
+   "tipo": "destello",
+   "a": 0,
+   "dur": 0.3
+  },
+  {
+   "tipo": "nombre",
+   "a": 8.2,
+   "b": 12.9,
+   "l1": "DANIEL",
+   "l2": "LÓPEZ",
+   "sub_acento": "19 años",
+   "sub": "· futuro misionero ✈",
+   "sub_at": 9.95,
+   "sfx": [
+    {
+     "tipo": "whoosh",
+     "vol": 0.35
+    }
+   ]
+  },
+  {
+   "tipo": "palabra_detras",
+   "a": 20.35,
+   "b": 23.65,
+   "lineas": [
+    "MISIONERO"
+   ],
+   "y": 365,
+   "size": 168,
+   "sfx": [
+    {
+     "t": 20.3,
+     "tipo": "drop",
+     "vol": 0.6
+    },
+    {
+     "t": 20.3,
+     "tipo": "boom",
+     "vol": 0.3
+    }
+   ]
+  },
+  {
+   "tipo": "destello",
+   "a": 20.35,
+   "dur": 0.28,
+   "fuerza": 0.55
+  },
+  {
+   "tipo": "palabras_flotantes",
+   "fin": 33.7,
+   "items": [
+    {
+     "at": 26.86,
+     "txt": "felicidad",
+     "x": 70,
+     "y": 250,
+     "r": -6,
+     "estilo": "mano",
+     "size": 96
+    },
+    {
+     "at": 29.96,
+     "txt": "gozo",
+     "x": 640,
+     "y": 330,
+     "r": 5,
+     "estilo": "mano",
+     "size": 118,
+     "color": "oro"
+    },
+    {
+     "at": 32.0,
+     "txt": "MIEDO",
+     "x": 70,
+     "y": 450,
+     "r": -2,
+     "estilo": "pesada",
+     "size": 112,
+     "color": "#D9D9D9",
+     "tiembla": true
+    }
+   ],
+   "sfx": [
+    {
+     "t": 31.95,
+     "tipo": "pulso",
+     "vol": 0.45
+    }
+   ]
+  },
+  {
+   "tipo": "luz",
+   "a": 37.4,
+   "sfx": [
+    {
+     "tipo": "shimmer",
+     "vol": 0.35
+    }
+   ]
+  },
+  {
+   "tipo": "palabra_detras",
+   "a": 49.3,
+   "b": 51.85,
+   "lineas": [
+    "FIEL"
+   ],
+   "y": 250,
+   "size": 360,
+   "sfx": [
+    {
+     "t": 49.25,
+     "tipo": "drop",
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "tipo": "calendario",
+   "a": 52.5,
+   "b": 57.75,
+   "mes": "MARZO",
+   "dia": "1",
+   "anio": "2027",
+   "etiqueta": {
+    "at": 54.85,
+    "titulo": "DTS",
+    "texto": "Escuela de Discipulado y Entrenamiento",
+    "nota": "Santo Tomás, El Salvador"
+   },
+   "sfx": [
+    {
+     "tipo": "whoosh",
+     "vol": 0.4
+    }
+   ]
+  },
+  {
+   "tipo": "collage_papel",
+   "a": 58.45,
+   "b": 79.9,
+   "titulo": "Escuela de Misiones",
+   "logo": "img/logo_organizacion.png",
+   "logo_at": 58.6,
+   "badge_at": 59.85,
+   "fotos": [
+    {
+     "at": 59.95,
+     "src": "img/y_sst.jpg",
+     "x": 70,
+     "y": 150,
+     "w": 370,
+     "ar": 1.0314814814814814,
+     "r": -5
+    },
+    {
+     "at": 63.35,
+     "src": "img/y_mapa.jpg",
+     "x": 600,
+     "y": 170,
+     "w": 400,
+     "ar": 0.875,
+     "r": 4
+    },
+    {
+     "at": 69.45,
+     "src": "img/y_homes.jpg",
+     "x": 345,
+     "y": 125,
+     "w": 390,
+     "ar": 1.037037037037037,
+     "r": -2
+    }
+   ],
+   "sfx": [
+    {
+     "t": 58.55,
+     "tipo": "shimmer",
+     "vol": 0.4
+    },
+    {
+     "t": 59.95,
+     "tipo": "shutter",
+     "vol": 0.28
+    },
+    {
+     "t": 63.35,
+     "tipo": "shutter",
+     "vol": 0.28
+    },
+    {
+     "t": 69.45,
+     "tipo": "shutter",
+     "vol": 0.28
+    },
+    {
+     "t": 79.5,
+     "tipo": "whoosh",
+     "vol": 0.28
+    }
+   ]
+  },
+  {
+   "tipo": "luz",
+   "a": 58.5,
+   "dur": 1.2
+  },
+  {
+   "tipo": "etiquetas",
+   "fin": 79.9,
+   "y0": 430,
+   "items": [
+    {
+     "at": 66.3,
+     "txt": "BUENAS NOTICIAS",
+     "bg": "oro"
+    },
+    {
+     "at": 72.0,
+     "txt": "EL AMOR DE JESÚS",
+     "bg": "#FFFFFF"
+    },
+    {
+     "at": 74.85,
+     "txt": "SU PALABRA",
+     "bg": "azul",
+     "color": "#FFFFFF"
+    }
+   ],
+   "sfx": [
+    {
+     "t": 66.3,
+     "tipo": "whoosh",
+     "vol": 0.2
+    },
+    {
+     "t": 72.0,
+     "tipo": "whoosh",
+     "vol": 0.2
+    },
+    {
+     "t": 74.85,
+     "tipo": "whoosh",
+     "vol": 0.2
+    }
+   ]
+  },
+  {
+   "tipo": "texto_serif",
+   "a": 90.45,
+   "b": 93.6,
+   "txt": "no será fácil",
+   "y": 260,
+   "sfx": [
+    {
+     "t": 90.4,
+     "tipo": "drop",
+     "vol": 0.35
+    }
+   ]
+  },
+  {
+   "tipo": "frase",
+   "a": 96.35,
+   "b": 100.2,
+   "arriba": "pero Él estará",
+   "estilo_arriba": "serif",
+   "grande": "CONMIGO",
+   "size": 118,
+   "y": 250,
+   "sfx": [
+    {
+     "tipo": "shimmer",
+     "vol": 0.3
+    }
+   ]
+  },
+  {
+   "tipo": "frase",
+   "a": 106.4,
+   "b": 111.7,
+   "arriba": "¿quieres ser",
+   "grande": "PARTE?",
+   "size": 140,
+   "y": 240,
+   "sfx": [
+    {
+     "tipo": "whoosh",
+     "vol": 0.3
+    }
+   ]
+  },
+  {
+   "tipo": "golpe",
+   "a": 111.8,
+   "b": 112.75,
+   "txt": "¿CÓMO?",
+   "y": 230,
+   "sfx": [
+    {
+     "tipo": "boom",
+     "vol": 0.45
+    }
+   ]
+  },
+  {
+   "tipo": "tarjetas",
+   "fin": 121.4,
+   "y": 250,
+   "items": [
+    {
+     "at": 112.85,
+     "n": "01",
+     "txt": "ORACIÓN"
+    },
+    {
+     "at": 114.8,
+     "n": "02",
+     "txt": "PALABRA"
+    },
+    {
+     "at": 116.55,
+     "n": "03",
+     "txt": "OFRENDA"
+    }
+   ],
+   "nota": {
+    "at": 118.75,
+    "txt": "no importa la cantidad ♥"
+   },
+   "sfx": [
+    {
+     "t": 112.85,
+     "tipo": "shutter",
+     "vol": 0.22
+    },
+    {
+     "t": 114.8,
+     "tipo": "shutter",
+     "vol": 0.22
+    },
+    {
+     "t": 116.55,
+     "tipo": "shutter",
+     "vol": 0.22
+    }
+   ]
+  },
+  {
+   "tipo": "contador",
+   "a": 122.9,
+   "b": 145.6,
+   "etiqueta": "MI META",
+   "desde": 0,
+   "hasta": 1000,
+   "prefijo": "$",
+   "sufijo": "USD",
+   "cuenta": [
+    124.85,
+    126.1
+   ],
+   "latido": 143.35,
+   "chip": {
+    "at": 131.4,
+    "txt": "PRIMEROS 3 MESES",
+    "acento": "MAR · ABR · MAY"
+   },
+   "items": [
+    {
+     "at": 133.9,
+     "txt": "COMIDA",
+     "icono": "comida"
+    },
+    {
+     "at": 135.35,
+     "txt": "HOSPEDAJE",
+     "icono": "casa"
+    },
+    {
+     "at": 138.4,
+     "txt": "TUTORES",
+     "icono": "libro"
+    }
+   ],
+   "extra": {
+    "at": 140.7,
+    "txt": "+ mucho más"
+   },
+   "sfx": [
+    {
+     "t": 121.85,
+     "tipo": "riser",
+     "vol": 0.4
+    },
+    {
+     "t": 126.05,
+     "tipo": "boom",
+     "vol": 0.5
+    },
+    {
+     "t": 131.4,
+     "tipo": "whoosh",
+     "vol": 0.25
+    },
+    {
+     "t": 133.9,
+     "tipo": "shutter",
+     "vol": 0.22
+    },
+    {
+     "t": 135.35,
+     "tipo": "shutter",
+     "vol": 0.22
+    },
+    {
+     "t": 138.4,
+     "tipo": "shutter",
+     "vol": 0.22
+    }
+   ]
+  },
+  {
+   "tipo": "palabra_detras",
+   "a": 149.8,
+   "b": 153.65,
+   "lineas": [
+    "PASO",
+    "DE FE"
+   ],
+   "y": 120,
+   "size": 250,
+   "sfx": [
+    {
+     "t": 146.8,
+     "tipo": "riser",
+     "vol": 0.4
+    },
+    {
+     "t": 149.8,
+     "tipo": "drop",
+     "vol": 0.65
+    },
+    {
+     "t": 149.8,
+     "tipo": "boom",
+     "vol": 0.35
+    }
+   ]
+  },
+  {
+   "tipo": "destello",
+   "a": 149.8,
+   "dur": 0.3,
+   "fuerza": 0.6
+  },
+  {
+   "tipo": "encabezado",
+   "a": 156.9,
+   "b": 166.2,
+   "arriba": "¿quieres sembrar?",
+   "txt": "SIEMBRA EN ESTA",
+   "acento": "MISIÓN",
+   "y": 150,
+   "sfx": [
+    {
+     "tipo": "whoosh",
+     "vol": 0.3
+    }
+   ]
+  },
+  {
+   "tipo": "luz",
+   "a": 166.2,
+   "dur": 2,
+   "sfx": [
+    {
+     "tipo": "shimmer",
+     "vol": 0.4
+    }
+   ]
+  },
+  {
+   "tipo": "cierre",
+   "a": 170.45,
+   "arriba": "rumbo a",
+   "titulo": "ESCUELA DE MISIONES",
+   "fecha": "01 · 03 · 2027",
+   "chips": [
+    "IG  @tu_usuario",
+    "TikTok  @tu_usuario"
+   ],
+   "logo": "img/logo_organizacion.png",
+   "sfx": [
+    {
+     "tipo": "whoosh",
+     "vol": 0.3
+    }
+   ],
+   "b": 172.98
+  },
+  {
+   "tipo": "cuenta_chip",
+   "a": 120.6,
+   "b": 172.93,
+   "y": 1405,
+   "ocultar": [
+    [
+     156.7,
+     166.6
+    ]
+   ],
+   "sfx": []
+  },
+  {
+   "tipo": "cuenta_tarjeta",
+   "a": 157.3,
+   "b": 166.3,
+   "y": 430,
+   "sfx": [
+    {
+     "t": 157.2,
+     "tipo": "whoosh",
+     "vol": 0.2
+    }
+   ],
+   "escala": 1
+  },
+  {
+   "tipo": "final",
+   "a": 172.833,
+   "arriba": "si Dios pone en tu corazón",
+   "titulo": "SIEMBRA",
+   "serif": "en esta misión",
+   "sub": "rumbo a Escuela de Misiones · 01 · 03 · 2027",
+   "chips": [
+    "IG @tu_usuario",
+    "TikTok @tu_usuario"
+   ],
+   "logo": "img/logo_organizacion.png",
+   "sfx": [
+    {
+     "tipo": "shimmer",
+     "vol": 0.25
+    }
+   ]
+  }
+ ],
+ "cuenta": {
+  "titulo": "SIEMBRA EN ESTA MISIÓN",
+  "banco": "Tu Banco",
+  "tipo": "Cuenta de Ahorro",
+  "numero": "0000 0000 0000 000",
+  "titular": "Nombre Apellido"
+ },
+ "extra_final": 4.2,
+ "micro_auto": true,
+ "_nota": "Ejemplo real con datos ficticios: un joven de 19 años que se va de misiones. Las imágenes img/*.jpg no vienen incluidas; usa las tuyas."
+}
