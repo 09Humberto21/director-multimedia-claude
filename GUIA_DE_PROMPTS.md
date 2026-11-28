@@ -61,3 +61,13 @@ Objetivo: [que se haga viral / invitar al evento / recaudar para X].
 - Música: dos versiones (con pad y para canción en tendencia).
 Nada genérico ni robótico. Pregúntame todo antes de empezar.
 ```
+
+---
+
+## 9. Lo que más subió el nivel (aprendido en producción)
+- **"Muéstrame la previa en fotos antes de renderizar."** Ahorra horas: corriges en fotos, no en videos.
+- **"Dame 3 opciones distintas."** Cuando algo no te convence, pide 3 caminos: Reino Editorial, Cine dorado y Panel dividido.
+- **"Quita lo de casa."** Chistes internos, nombres de hermanos y comentarios técnicos no le dicen nada a alguien de afuera. Solo lo que impacta.
+- **"Que los textos vayan arriba, sin tapar a la persona."** Y nada de colores saturados: perla, champán y vidrio.
+- **Pásale referencias de diseño** (TikToks de diseñadores, webs de lujo). Claude estudia por qué se ven premium y lo traslada al video.
+- **Flow:** genera lo que Claude te pida, guárdalo con los nombres exactos (T01.mp4, M01.mp3…) y él lo monta solo.

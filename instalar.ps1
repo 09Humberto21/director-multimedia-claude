@@ -82,7 +82,7 @@ Ok "comandos: /clip /director /predicacion /recap /referencia /configurar"
 
 # ─────────────────────────────────────────────
 Paso 4 "Carpeta de trabajo y config.json"
-foreach ($d in "00_Marca", "Crudos", "Referencia", "Proyectos", "Biblioteca\SFX\micro", "Exportados\Reels_TikTok_Shorts_9x16", "Exportados\YouTube_Facebook_16x9") {
+foreach ($d in "00_Marca", "Crudos", "Referencia", "Proyectos", "Generados", "Biblioteca\SFX\micro", "Exportados\Reels_TikTok_Shorts_9x16", "Exportados\YouTube_Facebook_16x9") {
   New-Item -ItemType Directory -Force (Join-Path $Carpeta $d) | Out-Null
 }
 $cfgPath = Join-Path $SKILL "config.json"
@@ -135,14 +135,20 @@ if ((Get-ChildItem $sfx -Filter *.wav -ErrorAction SilentlyContinue).Count -ge 8
 else { & $PY (Join-Path $SKILL "scripts\crear_sfx.py") $sfx | Out-Null; Ok "efectos creados en $sfx" }
 
 # ─────────────────────────────────────────────
-Paso 9 "Skills de la comunidad (Remotion, diseño, FFmpeg)"
+Paso 9 "Skills de la comunidad (Remotion, diseño premium, movimiento, FFmpeg)"
 if ($SinSkillsExtra) { Aviso "omitidas (-SinSkillsExtra)" }
 else {
   $extras = @(
     @{ repo = "remotion-dev/skills"; nombres = @("remotion-best-practices", "remotion-captions", "remotion-elements", "remotion-render", "remotion-create", "remotion-studio", "remotion-multimedia") },
     @{ repo = "anthropics/skills"; nombres = @("canvas-design", "frontend-design") },
     @{ repo = "digitalsamba/claude-code-video-toolkit"; nombres = @("video-design") },
-    @{ repo = "kajisho5/ffmpeg-skill"; nombres = @("ffmpeg-skill") }
+    @{ repo = "kajisho5/ffmpeg-skill"; nombres = @("ffmpeg-skill") },
+    # Diseño premium (UI/UX de lujo -> video): dirección de arte, jerarquía, materiales y movimiento
+    @{ repo = "Leonxlnx/taste-skill"; nombres = @("taste-skill") },
+    @{ repo = "pbakaus/impeccable"; nombres = @("impeccable") },
+    @{ repo = "nextlevelbuilder/ui-ux-pro-max-skill"; nombres = @("ui-ux-pro-max", "design-system") },
+    @{ repo = "Dammyjay93/interface-design"; nombres = @("interface-design") },
+    @{ repo = "emilkowalski/skills"; nombres = @("apple-design", "choreograph", "animation-vocabulary", "emil-design-eng", "learn-taste") }
   )
   $tmp = Join-Path $env:TEMP ("dm_skills_" + [guid]::NewGuid().ToString("N"))
   New-Item -ItemType Directory $tmp | Out-Null
@@ -157,7 +163,7 @@ else {
       foreach ($n in $e.nombres) {
         $dest = Join-Path $CLAUDE "skills\$n"
         if (Test-Path $dest) { Ok "$n ya instalada"; continue }
-        $skillMd = $entradas | Where-Object { $_ -match "(^|/)$([regex]::Escape($n))/SKILL\.md$" } | Sort-Object Length | Select-Object -First 1
+        $skillMd = $entradas | Where-Object { $_ -match "(^|/)$([regex]::Escape($n))/SKILL\.md$" } | Sort-Object @{ e = { if ($_ -match "/\.claude/skills/") { 0 } else { 1 } } }, Length | Select-Object -First 1
         if (-not $skillMd -and $n -eq "ffmpeg-skill") { $skillMd = $entradas | Where-Object { $_ -match "^[^/]+/SKILL\.md$" } | Select-Object -First 1 }
         if (-not $skillMd) { Aviso "$n no encontrada en $($e.repo) (puedes instalarla a mano)"; continue }
         $carpetaZip = $skillMd.Substring(0, $skillMd.Length - "SKILL.md".Length)

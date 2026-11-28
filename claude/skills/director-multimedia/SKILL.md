@@ -17,6 +17,14 @@ las redes, la paleta de colores, los hashtags y el equipo de grabación. Si `per
 Las rutas están en **`config.json`** (en esta carpeta): `raiz` es la carpeta de trabajo. Todas las rutas de abajo
 son relativas a `raiz`.
 
+> **DISEÑO: "Reino Editorial".** Antes de diseñar cualquier gráfico, lee [`references/diseno-premium-video.md`](./references/diseno-premium-video.md):
+> serif editorial, vidrio esmerilado, perla y champán, textos ARRIBA de la persona, movimiento suave, previa en fotos y 3 opciones cuando pidan algo nuevo.
+> Corta lo interno (chistes de casa, nombres de hermanos): solo lo que impacta a alguien de afuera.
+>
+> **Google Flow / Flow Music:** Claude escribe los prompts con `/flow` (lista de tomas con tiempos). El usuario los genera con su suscripción y los guarda en
+> `<raiz>\Generados\<proyecto>\` con el código de cada toma (T01.mp4, I02.png, M01.mp3). Claude los importa con `importar_flow.py` y los monta
+> como `escena`, `superpuesta` y `musica` (con ducking). Claude no entra a Flow por su cuenta.
+
 ---
 
 ## 1. Carpetas de trabajo (`raiz`)
@@ -34,6 +42,7 @@ son relativas a `raiz`.
   - `07_warm_worship_pad_loop`: pad cálido en Re mayor (loop de 15 s) para ir muy bajo debajo de la voz.
   - `08_heartbeat_tension_pulse`: pulso de tensión.
   - `micro\`: `pop`, `tick`, `brillo`, `aire`, `papel`, `cristal` para los detalles.
+- `Generados\`: lo que el usuario genera en Google Flow / Flow Music (una carpeta por proyecto).
 - `Exportados\Reels_TikTok_Shorts_9x16\` y `Exportados\YouTube_Facebook_16x9\`.
 
 ---
@@ -79,7 +88,10 @@ Solo si el usuario entrega algo largo y pide fragmentos.
    - Intensidad emocional (15 %)
    - Cierre / llamado a la acción (10 %)
 4. Presenta una tabla (`#`, tiempos, duración, puntaje, gancho en pantalla, estilo, por qué funciona) y **espera la aprobación**.
-5. Cada segmento aprobado se convierte en un clip y sigue el flujo `/clip`. `scripts\procesar_predicacion.py` aplica color + cadena de voz + pad/boom en un solo paso cuando no hace falta el flujo completo.
+5. Cada segmento aprobado se extrae con `scripts\extraer_segmento.py "<video>" INICIO FIN "<salida>.mov" --velocidad 1.2`. Así sube el ritmo sin que la voz suene aguda; el HDR se convierte solo.
+   Luego sigue el flujo `/clip`. Si el predicador camina, usa `seguir_cara.py` (la cámara digital lo acompaña).
+   A la voz de un servicio grabado con el teléfono sí aplícale la cadena de voz (suele llegar muy fuerte): `highpass` + compresor + `loudnorm` a −11.5 antes de la mezcla, para unos −14 LUFS finales.
+6. `scripts\procesar_predicacion.py` aplica color + cadena de voz + pad/boom en un solo paso cuando no hace falta el flujo completo.
 
 Cadena de voz estándar (solo si el usuario no pidió voz intacta):
 `highpass=f=80,acompressor=threshold=-18dB:ratio=3:attack=15:release=250:makeup=2,loudnorm=I=-14:TP=-1.5:LRA=11`

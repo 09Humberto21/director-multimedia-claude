@@ -4,6 +4,9 @@ Convierte a **Claude Code** en tu **director creativo y editor de video**: le da
 
 - ✂️ **Cortes limpios entre palabras**, sin tocar la voz natural de quien habla.
 - 🔤 **Subtítulos premium**: jerarquía de tamaños, a la altura del pecho, palabra por palabra, palabras clave con resplandor.
+- 💎 **Diseño "Reino Editorial"** (nivel UI/UX de lujo): titulares en serif editorial ARRIBA de la persona, cifras gigantes que cuentan, tarjetas de vidrio esmerilado, versículos en vidrio y movimiento suave tipo Apple. Hay otros 2 estilos: **Cine dorado** y **Panel dividido**.
+- 🎥 **Material de Google Flow**: Claude te escribe los prompts (`/flow`), tú generas escenas, imágenes y música en Flow / Flow Music, y Claude las monta como escenas a pantalla completa, imágenes superpuestas y música que baja sola cuando hablan.
+- 🧭 **Servicios largos**: extrae los mejores momentos de una prédica de 1 hora, los acelera a 1.2x sin cambiar la voz y la cámara digital **sigue al predicador** aunque camine.
 - ✨ **Palabras gigantes detrás de la persona** (la recorta con IA local).
 - 🖼️ **Gráficos en la palabra exacta**: títulos en papel, collage de fotos, calendario, contador de dinero, tarjetas 01·02·03, cuenta para donar en vidrio transparente, cierre.
 - 🔊 **Diseño sonoro**: 8 efectos principales + 6 micro efectos, todos **propios** (sin reclamos de derechos de autor).
@@ -71,6 +74,8 @@ Puedes ejecutarlo de nuevo cuando quieras para **actualizar**: no borra tus proy
 | `/predicacion` | De un servicio largo, saca los 3 mejores videos de 2–3 min + micro-clips |
 | `/recap` | Resumen dinámico de un servicio o evento |
 | `/referencia` | Estudia videos que te gustan (en `Referencia\`) y mejora la plantilla con lo aprendido |
+| `/flow` | Lista de tomas y prompts para Google Flow y Flow Music, con los tiempos exactos del video |
+| `/devocional` | Devocional de ~3 min: guion, teleprompter, consejos de grabación, prompts de Flow, edición y paquete para YouTube |
 
 ## 📁 Carpeta de trabajo
 ```
@@ -79,6 +84,7 @@ Editor IA\
 ├── Crudos\          tus videos originales (nunca se modifican)
 ├── Referencia\      videos que te inspiran
 ├── Proyectos\       un proyecto por clip
+├── Generados\      lo que generas en Google Flow (una carpeta por proyecto)
 ├── Biblioteca\SFX\  efectos de sonido (+ micro\)
 └── Exportados\      Reels_TikTok_Shorts_9x16\ y YouTube_Facebook_16x9\
 ```

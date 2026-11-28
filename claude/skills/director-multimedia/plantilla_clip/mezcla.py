@@ -1,5 +1,9 @@
 """Paso 6 — Mezcla de audio. La VOZ entra intacta.
 
+Música propia (Flow Music u otra con derechos): en guion.json
+  "musica": {"archivo": "render/flow_audio/M01.wav", "a": 0, "desde": 0, "lufs": -27, "fade_in": 1.5, "fade_out": 3, "ducking": true}
+reemplaza al pad en la versión con música (exportar.py la llama _CON_MUSICA). La música baja sola cuando hay voz.
+
 Efectos: cada elemento de guion.json puede traer "sfx": [{"tipo": "whoosh", "vol": 0.3, "t": opcional}]
 (si no hay "t" se usa el "a" del elemento), más la lista "sfx_extra": [[t, tipo, vol], ...].
 Versiones: render/mezcla_con_pad.wav (pad cálido muy bajo) y render/mezcla_para_tendencia.wav (sin música).
@@ -85,13 +89,31 @@ eventos.sort()
 def mezclar(con_pad, salida):
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", os.path.join(R, "voz_editada.wav")]
     # la voz se rellena con silencio hasta cubrir el cierre extra (si lo hay); sigue intacta
-    partes, etiquetas = [f"[0:a]apad=whole_dur={DUR:.3f}[voz]"], ["[voz]"]
+    mus = guion.get("musica") if con_pad else None
+    partes = [f"[0:a]apad=whole_dur={DUR:.3f}" + (",asplit=2[voz][clave]" if mus else "[voz]")]
+    etiquetas = ["[voz]"]
     for i, (t, k, vol) in enumerate(eventos, start=1):
-        cmd += ["-i", os.path.join(SFX, F[k])]
+        cmd += ["-i", F[k] if os.path.isabs(F.get(k, "")) else os.path.join(SFX, F[k])]
         ms = max(0, int(t * 1000))
         partes.append(f"[{i}:a]aformat=sample_rates=48000:channel_layouts=stereo,volume={vol},adelay={ms}|{ms}[e{i}]")
         etiquetas.append(f"[e{i}]")
-    if con_pad:
+    if mus:
+        # Música de Flow Music: entra en "a", empieza en el segundo "desde" de la pista, y baja sola cuando hay voz (ducking)
+        n = len(eventos) + 1
+        cmd += ["-i", os.path.join(BASE, mus["archivo"])]
+        a = float(mus.get("a", 0))
+        ms = int(a * 1000)
+        largo = DUR - a
+        fi, fo = mus.get("fade_in", 1.5), mus.get("fade_out", 3)
+        partes.append(f"[{n}:a]aformat=sample_rates=48000:channel_layouts=stereo,atrim=start={mus.get('desde', 0)},asetpts=PTS-STARTPTS,"
+                      f"atrim=0:{largo:.3f},loudnorm=I={mus.get('lufs', -27)}:TP=-6:LRA=9,aresample=48000,"
+                      f"afade=t=in:d={fi},afade=t=out:st={max(0, largo - fo):.3f}:d={fo},adelay={ms}|{ms}[m0]")
+        if mus.get("ducking", True):
+            partes.append("[m0][clave]sidechaincompress=threshold=0.025:ratio=6:attack=25:release=450:makeup=1[mus]")
+        else:
+            partes.append("[clave]anullsink;[m0]anull[mus]")
+        etiquetas.append("[mus]")
+    elif con_pad:
         n = len(eventos) + 1
         cmd += ["-stream_loop", "-1", "-i", os.path.join(SFX, "07_warm_worship_pad_loop.wav")]
         partes.append(f"[{n}:a]aformat=sample_rates=48000:channel_layouts=stereo,atrim=0:{DUR},"

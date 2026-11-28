@@ -27,6 +27,7 @@ Ejemplo completo: `ejemplos/ejemplo_proyecto.json` + `ejemplos/ejemplo_guion.jso
 
 ## `guion.json`
 Raíz:
+- `estilo_visual`: `"editorial"` (por defecto, aprobado) · `"cine"` · `"split"`. Ver `references/diseno-premium-video.md`.
 - `cara`: `{"x": 540, "y": 610}`: posición de la cara en el video base. Mídela en un fotograma.
 - `anclas`: `[[a, b, 0.5], ...]`: en esos tramos la cámara baja la cara (0.36 por defecto) para dejar espacio a los gráficos de arriba.
 - `filtros`: `[{"a", "b", "sat", "bri"}]`: por ejemplo, desaturar en "miedo" o "no será fácil".
@@ -40,11 +41,13 @@ Raíz:
   - `"estilo": "clasico"` vuelve a los subtítulos en mayúsculas del piloto v1.
 - `cuenta`: `{"titulo", "banco", "tipo", "numero": "0000 0000 0000 000", "titular"}`: datos para sembrar. Escribir el número en grupos de 4. **Solo si el usuario los da.**
 - `micro_auto`: `true` agrega micro efectos propios (`Biblioteca\SFX\micro`, se regeneran con `crear_micro_sfx.py`): `brillo` en palabras con acento, `aire` en palabras en cursiva (mínimo 2.2 s entre uno y otro), `papel` en fotos y tarjetas, `pop` en etiquetas, palabras flotantes y nombre, `cristal` + `tick` en la cuenta. También se pueden usar a mano en `sfx`: `pop`, `tick`, `brillo`, `aire`, `papel`, `cristal`.
+- `musica`: `{"archivo": "render/flow_audio/M01.wav", "a": 0, "desde": 0, "lufs": -27, "fade_in": 1.5, "fade_out": 3, "ducking": true}`. Música de **Flow Music** (u otra con derechos) en lugar del pad; baja sola cuando hay voz. La exportación se llama `_CON_MUSICA`.
+- **Material de Google Flow**: el usuario guarda lo generado en `Editor IA\Generados\<nombre del proyecto>\` (T01.mp4 escenas, I02.png imágenes, F03.jpg fondos, M01.mp3 música) y `python importar_flow.py` lo convierte y lo deja en `remotion/public/flow/` y `render/flow_audio/`, con la tabla en `flow.json` (duración, forma 9:16/16:9, `ar` de las imágenes).
 - `extra_final`: segundos de cierre extra con el último cuadro congelado (para el tipo `final`). La mezcla rellena la voz con silencio.
 - `sfx_extra`: `[[t, tipo, vol], ...]`.
 - `elementos`: lista. Cada uno acepta `"sfx": [{"tipo", "vol", "t"?}]`. Si no lleva `t`, se usa su `a`.
 
-Tipos de SFX: `boom`, `drop`, `whoosh`, `riser` (dura 3 s: ponerlo 3 s antes del golpe), `shimmer`, `shutter`, `pulso`.
+Tipos de SFX: `boom`, `drop`, `whoosh`, `riser` (dura 3 s: ponerlo 3 s antes del golpe), `shimmer`, `shutter`, `pulso`. Micro: `pop`, `tick`, `brillo`, `aire`, `papel`, `cristal`. En una `escena`, pon un `whoosh` (vol 0.25) en su `a` y, si la toma es de impacto, un `drop` suave.
 
 | tipo | campos | uso |
 |---|---|---|
@@ -62,6 +65,12 @@ Tipos de SFX: `boom`, `drop`, `whoosh`, `riser` (dura 3 s: ponerlo 3 s antes del
 | `contador` | a, b, etiqueta, desde, hasta, prefijo, sufijo, cuenta[t0, t1], latido, chip{at, txt, acento}, items[{at, txt, icono}], extra{at, txt} | DINERO, metas, cifras (usar ancla 0.52). Iconos: comida, casa, libro, avion, corazon, biblia, transporte |
 | `encabezado` | a, b, arriba, txt, acento, y | Título que deja espacio libre abajo, por ejemplo para datos que se agregan en Edits (usar ancla 0.62) |
 | `cierre` | a, b, arriba, titulo, fecha, chips[], logo | Tarjeta final con usuarios |
+| `titular` | a, b, etiqueta, antes, grande, despues, estilo (`serif`/`sans`), size, y | **Reino Editorial**: titular grande ARRIBA de la persona (se ajusta solo al ancho). Usa ancla 0.6 |
+| `numero` | a, b, etiqueta, desde, hasta, cuenta[t0,t1], unidad, nota{at, valor, txt}, y, size | Cifra editorial gigante que cuenta (días, metas, dinero) |
+| `vidrio` | a, b, etiqueta, y, items[{at, k, v, sub, size}] | Tarjetas de vidrio esmerilado (pasos, áreas, antes/después) |
+| `cita` | a, b, ref, txt, y, w, size | Versículo en vidrio con la versión en la etiqueta |
+| `escena` | a, b, src (`flow/T01.mp4` o imagen), desde, ajuste (`cover` recorta / `marco` con fondo desenfocado, ideal para 16:9), mov (`acercar`, `alejar`, `izq`, `der`, `quieto`), entrada (`zoom`, `fundido`, `barrido`), oscurecer | Toma de **Google Flow a pantalla completa** mientras la voz sigue (4–8 s). Los subtítulos siguen encima. Desactiva el recorte de `palabra_detras` |
+| `superpuesta` | a, b, src, w (600), x (centrada), y (150), ar (alto/ancho; **obligatorio en video**), forma (`tarjeta`, `papel`, `circulo`), r, desde | Imagen o video de Flow en la franja de arriba, sin tapar la cara (usar ancla 0.5) |
 | `collage_papel` | a, b, titulo, logo, logo_at, badge_at, fotos[{at, src, x, y, w, ar, r}] | Fotos GRANDES de un lugar o ministerio que llegan como mazo de papel, cada una en la palabra exacta. El logo aparece al centro y luego se va a la esquina. `ar` = alto/ancho de la foto. Usar ancla 0.5 |
 | `cuenta_chip` | a, b, y, ocultar[[a, b]] | Cuadrito sutil con la cuenta en la esquina inferior izquierda (zona segura IG/TikTok, y = 1405). Los subtítulos suben solos cuando está visible |
 | `cuenta_tarjeta` | a, b, y, escala | Tarjeta tipo tarjeta bancaria con el número apareciendo por grupos |

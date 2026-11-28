@@ -16,8 +16,8 @@ const FUENTES: [string, string, string, string][] = [
   // Opcionales (en public/fonts). Activarlas SOLO si un guion las usa: cada fuente extra hace más lenta la carga.
   // ["MontV", "fonts/Montserrat-Italic-VF.ttf", "100 900", "italic"],
   // ["DMSerif", "fonts/DMSerifDisplay-Regular.ttf", "400", "normal"],
-  // ["Instrument", "fonts/InstrumentSerif-Regular.ttf", "400", "normal"],
-  // ["Instrument", "fonts/InstrumentSerif-Italic.ttf", "400", "italic"],
+  ["Instrument", "fonts/InstrumentSerif-Regular.ttf", "400", "normal"],
+  ["Instrument", "fonts/InstrumentSerif-Italic.ttf", "400", "italic"],
   // ["Anton", "fonts/Anton-Regular.ttf", "400", "normal"],
 ];
 

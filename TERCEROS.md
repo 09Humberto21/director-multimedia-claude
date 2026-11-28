@@ -14,5 +14,10 @@ Este repositorio **no incluye** archivos de terceros: el instalador los descarga
 | Skills `canvas-design`, `frontend-design` | [anthropics/skills](https://github.com/anthropics/skills) | Ver repositorio |
 | Skill `video-design` | [digitalsamba/claude-code-video-toolkit](https://github.com/digitalsamba/claude-code-video-toolkit) | Ver repositorio |
 | Skill `ffmpeg-skill` | [kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) | Ver repositorio |
+| Skill `taste-skill` | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | Ver repositorio |
+| Skill `impeccable` | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Ver repositorio |
+| Skills `ui-ux-pro-max`, `design-system` | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Ver repositorio |
+| Skill `interface-design` | [Dammyjay93/interface-design](https://github.com/Dammyjay93/interface-design) | Ver repositorio |
+| Skills `apple-design`, `choreograph`, `animation-vocabulary`, `emil-design-eng`, `learn-taste` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | Ver repositorio |
 
 Los **efectos de sonido** se sintetizan localmente con `scripts/crear_sfx.py` (código de este repositorio, MIT): no tienen derechos de terceros.
