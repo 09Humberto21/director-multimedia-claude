@@ -10,6 +10,10 @@ Convierte a **Claude Code** en tu **director creativo y editor de video**: le da
 - ✨ **Palabras gigantes detrás de la persona** (la recorta con IA local).
 - 🖼️ **Gráficos en la palabra exacta**: títulos en papel, collage de fotos, calendario, contador de dinero, tarjetas 01·02·03, cuenta para donar en vidrio transparente, cierre.
 - 🔊 **Diseño sonoro**: 8 efectos principales + 6 micro efectos, todos **propios** (sin reclamos de derechos de autor).
+- 🎧 **Sonido pro con oídos**: más de 1,100 efectos de cine generados por código (earshot) puestos en el cuadro exacto de cada animación, y Claude **escucha la mezcla** antes de entregar para corregir lo que suene fuera de lugar.
+- 🎟️ **Invitaciones 16:9** (`/invitacion`): el video de una persona a cámara (un pastor invitado, un anuncio) se convierte en una pieza de gala: intro con número dorado, rótulo, subtítulos, tarjeta de fecha y cierre con los flyers del evento.
+- 🖼️ **Flyers con Google Flow**: 3 conceptos con prompts listos (la foto como ingrediente, el logo se pega después).
+- 📱 **CapCut**: Claude te da recetas cortas para tu celular (o lo maneja en CapCut Web si lo pides) para usar su música y sus audios en tendencia.
 - 📦 **Entrega**: 2 versiones (con fondo musical suave / sin música para poner una canción en tendencia), portada, 3 ganchos y el texto para publicar.
 
 Todo corre **en tu computadora**: transcripción con Whisper, recorte con MediaPipe y render con Remotion. No pagas APIs extra; solo necesitas tu suscripción de Claude.
@@ -54,6 +58,8 @@ powershell -ExecutionPolicy Bypass -File .\instalar.ps1
 | `-Carpeta "D:\Mi Editor"` | Usar otra carpeta de trabajo (por defecto: `Escritorio\Editor IA`) |
 | `-ModeloWhisper small` | Transcripción más rápida en computadoras lentas (por defecto `medium`, más preciso) |
 | `-SinSkillsExtra` | No instalar las skills de la comunidad |
+| `-ConOidos` | Instala los oídos de earshot para que Claude revise la mezcla (~2.5 GB) |
+| `-SinSonidoPro` | No instalar earshot (se usan los efectos clásicos) |
 
 Puedes ejecutarlo de nuevo cuando quieras para **actualizar**: no borra tus proyectos, tu `perfil.md` ni tu `config.json`.
 
@@ -75,6 +81,7 @@ Puedes ejecutarlo de nuevo cuando quieras para **actualizar**: no borra tus proy
 | `/recap` | Resumen dinámico de un servicio o evento |
 | `/referencia` | Estudia videos que te gustan (en `Referencia\`) y mejora la plantilla con lo aprendido |
 | `/flow` | Lista de tomas y prompts para Google Flow y Flow Music, con los tiempos exactos del video |
+| `/invitacion` | Video 16:9 de una persona a cámara con intro dorada, rótulo, fecha y cierre con flyers (pantalla de la iglesia, YouTube, Facebook) |
 | `/devocional` | Devocional de ~3 min: guion, teleprompter, consejos de grabación, prompts de Flow, edición y paquete para YouTube |
 
 ## 📁 Carpeta de trabajo

@@ -1,0 +1,22 @@
+{
+ "_nota": "Ejemplo con datos ficticios. Tiempos de frases, rótulo, fecha y luces en segundos DEL VIDEO de la persona; el cierre en segundos desde que empieza el cierre.",
+ "video": {"inicio": 5.6, "dur": 30.0, "fin_util": 29.8},
+ "intro": {"numero": "10", "arriba": "GRAN CELEBRACIÓN", "titulo": "DE 10° ANIVERSARIO", "pre_nombre": "Un saludo especial del", "nombre": "Pastor Invitado"},
+ "rotulo": {"a": 1.75, "b": 7.3, "etiqueta": "INVITADO ESPECIAL", "nombre": "Pastor Invitado", "sub": "10° ANIVERSARIO · NOMBRE DE LA IGLESIA"},
+ "frases": [
+  {"a": 0.0, "b": 1.6, "txt": "Saludos, amados."},
+  {"a": 9.8, "b": 12.8, "txt": "Les bendecimos en este décimo aniversario.", "oro": ["décimo", "aniversario."]},
+  {"a": 15.1, "b": 16.9, "txt": "el sábado 12 de diciembre", "oro": ["sábado", "12", "de", "diciembre"]}
+ ],
+ "fecha": {"a": 15.4, "b": 21.6, "dia_semana": "SÁBADO", "dia": "12", "mes": "DICIEMBRE", "hora_a": 17.9, "hora": "6:00 PM", "hora_sub": "de la tarde"},
+ "luces": [10.9],
+ "cierre": {
+  "dur": 11, "etiqueta": "TE ESPERAMOS", "arriba": "GRAN CELEBRACIÓN", "titulo": "DE 10° ANIVERSARIO",
+  "linea1": "con el Pastor Invitado", "linea2": "y una cena de gratitud",
+  "datos": "SÁBADO 12 DE DICIEMBRE · 6:00 PM", "lugar": "NOMBRE DE LA IGLESIA · CIUDAD",
+  "chip_txt": "ENTRADAS", "chip_valor": "$10",
+  "flyers": [{"src": "img/flyer.png", "ar": 1.333}, {"src": "img/cena.jpg", "ar": 1.0}], "cambio": 4.6
+ },
+ "campanas": true,
+ "sfx_extra": []
+}

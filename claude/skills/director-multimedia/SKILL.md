@@ -24,6 +24,15 @@ son relativas a `raiz`.
 > **Google Flow / Flow Music:** Claude escribe los prompts con `/flow` (lista de tomas con tiempos). El usuario los genera con su suscripción y los guarda en
 > `<raiz>\Generados\<proyecto>\` con el código de cada toma (T01.mp4, I02.png, M01.mp3). Claude los importa con `importar_flow.py` y los monta
 > como `escena`, `superpuesta` y `musica` (con ducking). Claude no entra a Flow por su cuenta.
+>
+> **Sonido pro:** lee [`references/sonido-pro.md`](./references/sonido-pro.md). earshot (efectos de cine por código + **oídos** para revisar la mezcla),
+> la skill `real-sound` y Openverse (`scripts/openverse.py`). Cada efecto en el cuadro exacto de su animación, y antes de entregar, `earshot timeline`.
+> Para música de fondo, **ofrece primero un prompt de Flow Music**.
+>
+> **Video horizontal de una persona a cámara** (saludo de un invitado, invitación a un evento, anuncio): usa `plantilla_invitacion_16x9/`
+> (lee su `GUIA.md`; comando `/invitacion`). **Flyers de eventos:** [`references/flyers-flow.md`](./references/flyers-flow.md).
+> **CapCut:** [`references/capcut.md`](./references/capcut.md). El trabajo principal se hace en la computadora. De CapCut solo lo exclusivo,
+> con una receta corta para el celular.
 
 ---
 

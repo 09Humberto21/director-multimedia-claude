@@ -18,6 +18,8 @@ Este repositorio **no incluye** archivos de terceros: el instalador los descarga
 | Skill `impeccable` | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Ver repositorio |
 | Skills `ui-ux-pro-max`, `design-system` | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Ver repositorio |
 | Skill `interface-design` | [Dammyjay93/interface-design](https://github.com/Dammyjay93/interface-design) | Ver repositorio |
+| earshot y skills `earshot`, `real-sound` | [Leonxlnx/earshot](https://github.com/Leonxlnx/earshot) (se descarga en `~\herramientas\earshot`) | MIT. Sus modelos de escucha opcionales (CLAP, AST) tienen sus propias licencias |
+| Efectos de Openverse (opcional, `scripts/openverse.py`) | [Openverse](https://openverse.org) | Solo se descargan los CC0; los créditos quedan en `creditos.json` |
 | Skills `apple-design`, `choreograph`, `animation-vocabulary`, `emil-design-eng`, `learn-taste` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | Ver repositorio |
 
 Los **efectos de sonido** se sintetizan localmente con `scripts/crear_sfx.py` (código de este repositorio, MIT): no tienen derechos de terceros.

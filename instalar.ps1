@@ -5,6 +5,7 @@
     powershell -ExecutionPolicy Bypass -File .\instalar.ps1
     powershell -ExecutionPolicy Bypass -File .\instalar.ps1 -Carpeta "D:\Mi Editor"     # otra carpeta de trabajo
     powershell -ExecutionPolicy Bypass -File .\instalar.ps1 -SinSkillsExtra              # sin las skills de la comunidad
+    powershell -ExecutionPolicy Bypass -File .\instalar.ps1 -ConOidos                    # earshot con oídos para revisar la mezcla (~2.5 GB)
 
   Se puede ejecutar varias veces: no borra tus proyectos, tu perfil.md ni tu config.json.
 #>
@@ -12,6 +13,8 @@ param(
   [string]$Carpeta = (Join-Path ([Environment]::GetFolderPath("Desktop")) "Editor IA"),
   [string]$ModeloWhisper = "medium",
   [switch]$SinSkillsExtra,
+  [switch]$SinSonidoPro,     # no instalar earshot
+  [switch]$ConOidos,         # earshot con oídos (torch CPU + modelos de escucha, ~2.5 GB)
   [string]$DestinoClaude = (Join-Path $HOME ".claude")   # solo para pruebas: otra carpeta en lugar de ~\.claude
 )
 $ErrorActionPreference = "Stop"
@@ -21,7 +24,7 @@ $CLAUDE = $DestinoClaude
 $SKILL = Join-Path $CLAUDE "skills\director-multimedia"
 $utf8 = New-Object Text.UTF8Encoding $false
 
-function Paso($n, $txt) { Write-Host ""; Write-Host "[$n/11] $txt" -ForegroundColor Cyan }
+function Paso($n, $txt) { Write-Host ""; Write-Host "[$n/12] $txt" -ForegroundColor Cyan }
 function Ok($txt) { Write-Host "   OK  $txt" -ForegroundColor Green }
 function Aviso($txt) { Write-Host "   !!  $txt" -ForegroundColor Yellow }
 function Refrescar-Path { $env:Path = [Environment]::GetEnvironmentVariable("Path", "Machine") + ";" + [Environment]::GetEnvironmentVariable("Path", "User") }
@@ -177,7 +180,51 @@ else {
 }
 
 # ─────────────────────────────────────────────
-Paso 10 "Instrucciones globales (CLAUDE.md)"
+Paso 10 "Sonido pro: earshot (MIT) + skills earshot y real-sound"
+if ($SinSonidoPro) { Aviso "omitido (-SinSonidoPro)" }
+else {
+  try {
+    $herr = Join-Path $HOME "herramientas"
+    $ear = Join-Path $herr "earshot"
+    if (-not (Test-Path (Join-Path $ear "pyproject.toml"))) {
+      New-Item -ItemType Directory -Force $herr | Out-Null
+      $zip = Join-Path $env:TEMP "earshot.zip"
+      Descargar "https://github.com/Leonxlnx/earshot/archive/HEAD.zip" $zip
+      $tmpE = Join-Path $env:TEMP ("earshot_" + [guid]::NewGuid().ToString("N"))
+      New-Item -ItemType Directory $tmpE | Out-Null
+      & { $ErrorActionPreference = "Continue"; tar -xf $zip -C $tmpE 2>$null }
+      Move-Item (Get-ChildItem $tmpE -Directory | Select-Object -First 1).FullName $ear
+      Remove-Item $tmpE, $zip -Recurse -Force -ErrorAction SilentlyContinue
+    }
+    $epy = Join-Path $ear ".venv\Scripts\python.exe"
+    if (-not (Test-Path $epy)) { & $PY -m venv (Join-Path $ear ".venv") }
+    & $epy -m pip install --upgrade pip --quiet
+    Push-Location $ear
+    if ($ConOidos) {
+      & $epy -m pip install torch --index-url https://download.pytorch.org/whl/cpu --quiet
+      & $epy -m pip install -e ".[listen,measure,images,mcp]" --quiet
+    } else { & $epy -m pip install -e ".[measure,images,mcp]" --quiet }
+    Pop-Location
+    foreach ($n in "earshot", "real-sound") {
+      $dest = Join-Path $CLAUDE "skills\$n"
+      if (Test-Path $dest) { Remove-Item $dest -Recurse -Force }
+      Copy-Item (Join-Path $ear "skills\$n") $dest -Recurse
+    }
+    # real-sound usa {{PY}} como marcador del Python que tiene earshot
+    Get-ChildItem (Join-Path $CLAUDE "skills\real-sound") -Recurse -File | ForEach-Object {
+      $t = [IO.File]::ReadAllText($_.FullName)
+      if ($t.Contains("{{PY}}")) { [IO.File]::WriteAllText($_.FullName, $t.Replace("{{PY}}", $epy), $utf8) }
+    }
+    $cfg = Get-Content $cfgPath -Raw -Encoding UTF8 | ConvertFrom-Json
+    $cfg | Add-Member -NotePropertyName earshot_py -NotePropertyValue $epy -Force
+    [IO.File]::WriteAllText($cfgPath, ($cfg | ConvertTo-Json), $utf8)
+    New-Item -ItemType Directory -Force (Join-Path $Carpeta "Biblioteca\SFX\earshot") | Out-Null
+    Ok "earshot listo ($epy)$(if ($ConOidos) { ' con oídos' } else { '; para los oídos vuelve a ejecutar con -ConOidos' })"
+  } catch { Aviso "earshot no se pudo instalar: $($_.Exception.Message). Los videos usan los efectos clásicos." }
+}
+
+# ─────────────────────────────────────────────
+Paso 11 "Instrucciones globales (CLAUDE.md)"
 $global = Join-Path $CLAUDE "CLAUDE.md"
 $bloque = [IO.File]::ReadAllText((Join-Path $REPO "claude\CLAUDE.md"))
 if (-not (Test-Path $global)) { [IO.File]::WriteAllText($global, $bloque, $utf8); Ok "CLAUDE.md creado" }
@@ -185,7 +232,7 @@ elseif ((Get-Content $global -Raw) -notmatch "director-multimedia:inicio") { Add
 else { Ok "tu CLAUDE.md ya tiene la sección" }
 
 # ─────────────────────────────────────────────
-Paso 11 "Verificación"
+Paso 12 "Verificación"
 $fallas = 0
 foreach ($c in "ffmpeg", "ffprobe", "node", "npm") { if (Tiene $c) { Ok $c } else { Aviso "falta $c"; $fallas++ } }
 if (Test-Path (Join-Path $SKILL "motor_remotion\node_modules\remotion")) { Ok "Remotion" } else { Aviso "falta Remotion"; $fallas++ }
